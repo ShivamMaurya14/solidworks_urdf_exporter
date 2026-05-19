@@ -2,27 +2,32 @@
 
 Authored and maintained by [Stephen Brawner](brawner@gmail.com). Past supporters include [PickNik Consulting](https://picknik.ai), Verb Surgical, Open Robotics, and Willow Garage. 
 
-## Latest Release
+## Current Build
 
-**SolidWorks 2021**
+This fork is packaged as a direct-install EXE for SolidWorks 2025.
 
-https://github.com/ros/solidworks_urdf_exporter/releases/tag/1.6.1
-
-**SolidWorks 2020**
-
-https://github.com/ros/solidworks_urdf_exporter/releases/tag/1.6.0
-
-**SolidWorks 2019 on 2018 SP 5**
-
-https://github.com/ros/solidworks_urdf_exporter/releases/tag/1.5.1
+The shipped installer is built from [INSTALL/Install.iss](./INSTALL/Install.iss) and installs the add-in directly on Windows x64.
 
 ## Changes in this Customized version
 
 See [here](./docs/CHANGE_SUMMARY.md).
 
-## SolidWorks Version Requirements
+## Supported Version Target
 
-1. The minimum required version of SolidWorks for use with this add-in is 2018 Service Pack 5. SolidWorks 2017 or earlier may work. See [this issue](https://github.com/ros/solidworks_urdf_exporter/issues/73).
+This fork is prebuilt for SolidWorks 2025.
+
+The upstream project targeted older releases, but this repository is maintained as a refreshed branch for newer SolidWorks installations.
+
+## Installation
+
+1. Download the EXE from [INSTALL/OUTPUT/sw2urdfSetup_1_6_9609_37988.exe](./INSTALL/OUTPUT/sw2urdfSetup_1_6_9609_37988.exe).
+1. Run the installer as Administrator.
+1. Leave the default add-in directory in place unless your environment requires a custom location.
+1. Start SolidWorks 2025 after installation.
+
+## SolidWorks Version Notes
+
+If you are targeting a different SolidWorks release, test the add-in in a non-production environment before rolling it out.
 
 ## Usage
 
@@ -30,19 +35,25 @@ See the [ROS Wiki](http://wiki.ros.org/sw_urdf_exporter) and associated [tutoria
 
 ## Development
 
-1. Install Visual Studio 2017
+1. Install Visual Studio 2017 or newer
 1. Install .NET desktop development
     1. From Visual Studio: `Tools > Get Tools and Features...`
     1. Check `.NET desktop development` package
     1. Select `Modify`
 1. Install the [SolidWorks API tools](https://help.solidworks.com/2019/english/api/sldworksapiprogguide/GettingStarted/SolidWorks_API_Getting_Started_Overview.htm)
 1. Launch Visual Studio with admin privileges. Right click and select `Run as Administrator`
-1. Open `sw2urdf/SW2URDF.sln`  
+1. Open `SW2URDF.sln`
 1. Enable Debugging
     1. Right click `SW2URDF` in the Solution Explorer
     1. Click the `Debug` Tab
     1. Ensure `Configuration:` is set to `Debug`
     1. Ensure `Start external program:` is pointing to the SolidWorks executable. For example `C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe`
+
+## Building the Installer
+
+1. Build the `SW2URDF` project in the `x64` Debug configuration.
+1. Open `INSTALL/Install.iss` with Inno Setup.
+1. Compile the script to generate the EXE in `INSTALL/OUTPUT/`.
 
 ## Converting mesh format from 3dxml to dae
 
